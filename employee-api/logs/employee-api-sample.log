@@ -1,0 +1,37 @@
+2024-01-15 10:00:01 [main] INFO  c.d.e.EmployeeApiApplication - Starting EmployeeApiApplication
+2024-01-15 10:00:03 [main] INFO  c.d.e.EmployeeApiApplication - Started EmployeeApiApplication on port 8080
+2024-01-15 10:00:03 [main] INFO  c.d.e.DataSeeder - >>> Seeded 4 demo employees.
+
+2024-01-15 10:01:10 [http-nio-8080-exec-1] INFO  c.d.e.controller.EmployeeController - POST /api/v1/employees - Creating employee: john.doe@company.com
+2024-01-15 10:01:10 [http-nio-8080-exec-1] INFO  c.d.e.service.EmployeeServiceImpl - Attempting to create employee with email: john.doe@company.com
+2024-01-15 10:01:10 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - insert into employees (department,email,first_name,last_name,position,salary) values (?,?,?,?,?,?)
+2024-01-15 10:01:10 [http-nio-8080-exec-1] INFO  c.d.e.service.EmployeeServiceImpl - Employee created successfully - ID: 5, Name: John Doe, Department: Engineering
+2024-01-15 10:01:10 [http-nio-8080-exec-1] INFO  c.d.e.controller.EmployeeController - POST /api/v1/employees - Response: 201 Created, ID: 5
+
+2024-01-15 10:02:30 [http-nio-8080-exec-2] INFO  c.d.e.controller.EmployeeController - GET /api/v1/employees - department filter: null
+2024-01-15 10:02:30 [http-nio-8080-exec-2] INFO  c.d.e.service.EmployeeServiceImpl - Fetching all employees
+2024-01-15 10:02:30 [http-nio-8080-exec-2] INFO  c.d.e.service.EmployeeServiceImpl - Total employees fetched: 5
+2024-01-15 10:02:30 [http-nio-8080-exec-2] INFO  c.d.e.controller.EmployeeController - GET /api/v1/employees - Returning 5 employees
+
+2024-01-15 10:03:15 [http-nio-8080-exec-3] INFO  c.d.e.controller.EmployeeController - GET /api/v1/employees/1
+2024-01-15 10:03:15 [http-nio-8080-exec-3] DEBUG c.d.e.service.EmployeeServiceImpl - Fetching employee with ID: 1
+2024-01-15 10:03:15 [http-nio-8080-exec-3] DEBUG c.d.e.service.EmployeeServiceImpl - Employee found - ID: 1, Name: Alice Johnson
+
+2024-01-15 10:04:00 [http-nio-8080-exec-4] INFO  c.d.e.controller.EmployeeController - GET /api/v1/employees - department filter: Engineering
+2024-01-15 10:04:00 [http-nio-8080-exec-4] INFO  c.d.e.service.EmployeeServiceImpl - Fetching employees for department: Engineering
+2024-01-15 10:04:00 [http-nio-8080-exec-4] INFO  c.d.e.service.EmployeeServiceImpl - Found 2 employees in department: Engineering
+
+2024-01-15 10:05:20 [http-nio-8080-exec-5] INFO  c.d.e.controller.EmployeeController - PUT /api/v1/employees/5 - Updating employee
+2024-01-15 10:05:20 [http-nio-8080-exec-5] INFO  c.d.e.service.EmployeeServiceImpl - Attempting to update employee with ID: 5
+2024-01-15 10:05:20 [http-nio-8080-exec-5] INFO  c.d.e.service.EmployeeServiceImpl - Employee updated successfully - ID: 5, New Position: Senior Developer, New Salary: 95000.0
+
+2024-01-15 10:06:45 [http-nio-8080-exec-6] INFO  c.d.e.controller.EmployeeController - POST /api/v1/employees - Creating employee: alice.johnson@company.com
+2024-01-15 10:06:45 [http-nio-8080-exec-6] WARN  c.d.e.service.EmployeeServiceImpl - Employee creation failed - duplicate email: alice.johnson@company.com
+
+2024-01-15 10:07:10 [http-nio-8080-exec-7] INFO  c.d.e.controller.EmployeeController - GET /api/v1/employees/999
+2024-01-15 10:07:10 [http-nio-8080-exec-7] ERROR c.d.e.service.EmployeeServiceImpl - Employee not found with ID: 999
+
+2024-01-15 10:08:30 [http-nio-8080-exec-8] INFO  c.d.e.controller.EmployeeController - DELETE /api/v1/employees/5 - Deleting employee
+2024-01-15 10:08:30 [http-nio-8080-exec-8] INFO  c.d.e.service.EmployeeServiceImpl - Attempting to delete employee with ID: 5
+2024-01-15 10:08:30 [http-nio-8080-exec-8] INFO  c.d.e.service.EmployeeServiceImpl - Employee deleted successfully - ID: 5, Name: John Doe
+2024-01-15 10:08:30 [http-nio-8080-exec-8] INFO  c.d.e.controller.EmployeeController - DELETE /api/v1/employees/5 - Employee deleted successfully
